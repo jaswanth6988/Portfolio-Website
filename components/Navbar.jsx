@@ -12,9 +12,31 @@ const links = [
 
 export default function Navbar() {
   const { resolvedTheme, setTheme } = useTheme();
+  const [active, setActive] = useState("");
   const [open, toggle] = useState(false);
   const menu = useRef(null);
   const bar = useRef(null);
+  useEffect(() => {
+    const sections = [...links, ["Contact", "contact"]].map(([, id]) =>
+      document.getElementById(id),
+    );
+    function update() {
+      const current = sections
+        .filter((el) => el.getBoundingClientRect().top <= 140)
+        .pop();
+      const end =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      setActive(end ? "contact" : current?.id || "");
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
   useEffect(() => {
     if (!open) return;
     function close(e) {
@@ -76,7 +98,12 @@ export default function Navbar() {
         </div>
         <nav id="main-nav" className={open ? "open" : ""} aria-label="Main">
           {links.map(([label, id]) => (
-            <a key={id} href={"#" + id} onClick={() => toggle(false)}>
+            <a
+              key={id}
+              aria-current={active === id ? "location" : undefined}
+              href={"#" + id}
+              onClick={() => toggle(false)}
+            >
               {label}
             </a>
           ))}

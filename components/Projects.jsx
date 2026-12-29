@@ -1,161 +1,19 @@
 "use client";
-
-import { useRef, useState, useEffect } from "react";
-import {
-  ArrowUpRight,
-  LayoutGrid,
-  List,
-  Pause,
-  Play,
-  RotateCcw,
-  X,
-  ChevronRight,
-  ChevronLeft,
-} from "lucide-react";
+import { useState, useRef } from "react";
+import { ArrowUpRight, LayoutGrid, List, Play } from "lucide-react";
+import Player from "./Player";
 import { work } from "@/lib/work";
 import Screen from "./Screens";
-import { projects, socialLinks, contactDetails } from "@/lib/data";
+import { projects } from "@/lib/data";
 
-const chapter = 4700;
-function Player({ project, close }) {
-  const dialog = useRef(null);
-  const offset = useRef(0);
-  const [running, play] = useState(false);
-  const [ms, seek] = useState(0);
-  const length = project.scenes.length * chapter;
-  const step = Math.min(project.scenes.length - 1, Math.floor(ms / chapter));
-  const [title, caption] = project.scenes[step];
-  useEffect(() => {
-    const node = dialog.current;
-    node.showModal();
-    play(!matchMedia("(prefers-reduced-motion: reduce)").matches);
-    const hide = () => {
-      if (document.hidden) play(false);
-    };
-    document.addEventListener("visibilitychange", hide);
-    return () => {
-      node.close();
-      document.removeEventListener("visibilitychange", hide);
-    };
-  }, []);
-  useEffect(() => {
-    if (!running) return;
-    // Measure elapsed time, so a slow frame never lengthens the demo.
-    const start = performance.now() - offset.current;
-    const timer = setInterval(() => {
-      offset.current = Math.min(length, Math.round(performance.now() - start));
-      seek(offset.current);
-      if (offset.current >= length) play(false);
-    }, 80);
-    return () => clearInterval(timer);
-  }, [running, length]);
-  function jump(to) {
-    play(false);
-    offset.current = to;
-    seek(to);
-  }
-  function toggle() {
-    if (ms === length) {
-      offset.current = 0;
-      seek(0);
-      play(true);
-    } else play(!running);
-  }
-  return (
-    <dialog
-      ref={dialog}
-      aria-labelledby="demo-title"
-      onCancel={close}
-      onClick={(e) => {
-        if (e.target === dialog.current) close();
-      }}
-    >
-      <article className={"player " + (running ? "playing" : "")}>
-        <div className="player-head">
-          <h2 id="demo-title">{project.name}</h2>
-          <span className="micro">Simulated demo</span>
-          <button className="icon" aria-label="Close demo" onClick={close}>
-            <X size={21} />
-          </button>
-        </div>
-        <Screen project={project} step={step} />
-        <div className="transport">
-          <button
-            className="icon"
-            aria-label={
-              running
-                ? "Pause demo"
-                : ms === length
-                  ? "Replay demo"
-                  : "Play demo"
-            }
-            onClick={toggle}
-          >
-            {running ? (
-              <Pause size={17} fill="currentColor" />
-            ) : ms === length ? (
-              <RotateCcw size={18} />
-            ) : (
-              <Play size={17} fill="currentColor" />
-            )}
-          </button>
-          <input
-            aria-label="Demo timeline"
-            type="range"
-            min="0"
-            max={length}
-            step="100"
-            value={Math.floor(ms / 100) * 100}
-            aria-valuetext={title}
-            onChange={(e) => jump(+e.target.value)}
-          />
-          <button
-            className="icon"
-            aria-label="Previous step"
-            disabled={!step}
-            onClick={() => jump((step - 1) * chapter)}
-          >
-            <ChevronLeft size={19} />
-          </button>
-          <button
-            className="icon"
-            aria-label="Next step"
-            disabled={step === project.scenes.length - 1}
-            onClick={() => jump((step + 1) * chapter)}
-          >
-            <ChevronRight size={19} />
-          </button>
-        </div>
-        <div className="caption" aria-live="polite" aria-atomic="true">
-          <strong>
-            <span>0{step + 1} / 04</span> {title}
-          </strong>
-          <p>{caption}</p>
-        </div>
-        <div className="detail">
-          <p>{project.detail}</p>
-          <div>
-            <span>{project.stack}</span>
-            {project.repo ? (
-              <a
-                href={socialLinks[0].url + project.repo}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Source <ArrowUpRight size={15} />
-              </a>
-            ) : (
-              <a
-                href={"mailto:" + contactDetails.email + "?subject=RelayyDesk"}
-              >
-                Ask about it <ArrowUpRight size={15} />
-              </a>
-            )}
-          </div>
-        </div>
-      </article>
-    </dialog>
-  );
+function tilt(event) {
+  if (event.pointerType !== "mouse") return;
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width - 0.5;
+  const y = (event.clientY - rect.top) / rect.height - 0.5;
+  card.style.setProperty("--tilt-x", -y * 10 + "deg");
+  card.style.setProperty("--tilt-y", x * 12 + "deg");
 }
 
 export default function Projects() {
@@ -198,11 +56,11 @@ export default function Projects() {
           <button
             className="card"
             key={p.id}
+            onPointerMove={list ? undefined : tilt}
             onClick={(e) => {
               trigger.current = e.currentTarget;
               select(p);
             }}
-
             aria-haspopup="dialog"
           >
             {!list ? (
@@ -239,7 +97,7 @@ export default function Projects() {
           </a>
         ))}
       </div>
-      {selected && <Player project={selected} close={close} />}
+      {selected && <Player playlist={[selected]} close={close} />}
     </section>
   );
 }

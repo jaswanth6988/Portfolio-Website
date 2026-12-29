@@ -4,7 +4,7 @@
 
 ![Portfolio preview](public/preview.jpg)
 
-The homepage combines a canvas sculpture with four short product walkthroughs. Each demo uses fictional data and stays inside the browser. No customer calls, messages, applications or trades are submitted.
+The homepage combines a draggable WebGL sculpture with four short product walkthroughs. **Play reel** runs all four in sequence. Each project card also opens its own demo. Each demo uses fictional data and stays inside the browser. No customer calls, messages, applications or trades are submitted.
 
 ## Development
 
@@ -12,7 +12,8 @@ Run `npm ci` and `npm run dev`. For a root-domain production build, run `npm run
 
 - Update profile links, experience and education in `lib/data.js` and `components/About.jsx`.
 - Edit the demo scripts in `lib/work.js` and their visuals in `components/Screens.jsx`.
-- The renderer in `lib/field.js` projects a family of curves onto a canvas. The component suspends animation outside the viewport and respects reduced motion.
+- The shader in `lib/crystal.js` sweeps a fluted surface along three curves. The alternate wireframe view in `lib/field.js` also works without WebGL. The component suspends animation outside the viewport and respects reduced motion.
+- The player in `components/Player.jsx` uses one elapsed-time clock for the captions, controls and seekable animations in `app/screens.css`.
 - The contact link opens a mail client. The copy control provides an alternative.
 
 ## Publishing

@@ -1,6 +1,7 @@
-import { ArrowDown, Download } from "lucide-react";
+import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
+import { Reel } from "./Player";
 import Sculpture from "./Sculpture";
-import { personalDetails } from "@/lib/data";
+import { personalDetails, socialLinks, contactDetails } from "@/lib/data";
 
 export default function Hero() {
   return (
@@ -11,22 +12,51 @@ export default function Hero() {
           Available for work
         </div>
         <h1>
-          Jaswanth
-          <br />
-          Srighakollapu<span>.</span>
+          <span className="name">
+            <span>Jaswanth</span>
+          </span>{" "}
+          <span className="name">
+            <span>
+              Srighakollapu<span className="dot">.</span>
+            </span>
+          </span>
         </h1>
         <p>
-          Software engineer based in Hyderabad, India. I build{" "}
-          <strong>AI products</strong>, <strong>data tools</strong> and the
-          systems behind them.
+          <strong>Software engineer</strong> in Hyderabad, India. I build voice
+          agents, search tools and data platforms.
         </p>
         <div className="actions">
           <a href="#projects" className="btn primary">
             View work <ArrowDown size={18} />
           </a>
+          <Reel />
+        </div>
+        <div className="quick">
+          <a
+            aria-label="GitHub"
+            href={socialLinks[0].url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Github />
+          </a>
+          <a
+            aria-label="LinkedIn"
+            href={socialLinks[1].url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Linkedin />
+          </a>
+          <a
+            aria-label="Email Jaswanth"
+            href={"mailto:" + contactDetails.email}
+          >
+            <Mail />
+          </a>
           <a
             href={personalDetails.resumeUrl}
-            className="btn"
+            className="resume"
             download="Jaswanth-Srighakollapu.pdf"
           >
             <Download size={17} /> Resume

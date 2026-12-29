@@ -3,6 +3,16 @@ import { useEffect, useState } from "react";
 import { Copy, Check, ArrowUpRight, ArrowUp } from "lucide-react";
 import { contactDetails, socialLinks } from "@/lib/data";
 
+const filaments = Array.from({ length: 48 }, (_, i) => {
+  const y = i * 3.8;
+  return (
+    <path
+      key={i}
+      d={`M-10 ${265 + y * 0.34} C185 ${340 - y * 1.5} 218 ${-140 + y * 2.9} 470 ${123 + y * 0.72} S750 ${440 - y * 2.6} 975 ${60 + y * 0.4}`}
+    />
+  );
+});
+
 export default function Contact() {
   const [status, report] = useState("");
   useEffect(() => {
@@ -20,6 +30,15 @@ export default function Contact() {
   }
   return (
     <footer id="contact">
+      <svg
+        className="waves"
+        viewBox="0 0 900 450"
+        fill="none"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <g>{filaments}</g>
+      </svg>
       <div className="wrap">
         <div className="status micro">
           <span />

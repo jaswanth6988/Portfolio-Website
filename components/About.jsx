@@ -14,8 +14,8 @@ const links = [
   ["Writing on Medium", blogPosts[0].url],
 ];
 const experience = [
-  "Built a document intelligence engine and retrieval pipelines for an AI platform. I also worked on Azure deployments and moved enterprise data from SharePoint to Snowflake.",
-  "Developed web apps for clients using React and Python. My work included connecting language models to APIs and automating browser tests.",
+  "Built a chat interface that turns questions into validated SQL queries. I also worked on a document processing engine and migrated more than 50 repositories to Snowflake.",
+  "Shipped React and Python apps across five client engagements. I connected language models to business tools and automated browser tests.",
   "Studied data structures and algorithms, from graph traversal to dynamic programming.",
 ];
 
@@ -27,6 +27,7 @@ export default function About() {
           <h2>About me</h2>
           <Image
             className="portrait"
+            loading="eager"
             src={
               (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/images/profile.jpg"
             }
@@ -72,7 +73,7 @@ export default function About() {
       </section>
       <section className="wrap block split" id="experience">
         <h2>Experience</h2>
-        <div>
+        <div className="timeline">
           {[...workExperience, ...education].map((job, i) => (
             <article className="role" key={job.title}>
               <div>

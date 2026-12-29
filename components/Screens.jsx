@@ -10,6 +10,7 @@ import {
   FileText,
   Layers3,
   ArrowUp,
+  MousePointer2,
 } from "lucide-react";
 
 const bars = Array.from({ length: 63 }, (_, i) =>
@@ -34,7 +35,7 @@ function Voice({ step }) {
             {bars.map((h, i) => (
               <i
                 key={i}
-                style={{ height: h + "%", animationDelay: -i * 0.09 + "s" }}
+                style={{ height: h + "%", "--beat": -i * 0.09 + "s" }}
               />
             ))}
           </div>
@@ -44,8 +45,10 @@ function Voice({ step }) {
         </div>
         <div className="chat">
           <small>Transcript</small>
-          <div>నమస్తే! How can I help?</div>
-          {step > 0 && <div>రేపు 3 గంటలకు డెమో కావాలి.</div>}
+          <div>
+            <span lang="te">నమస్తే!</span> How can I help?
+          </div>
+          {step > 0 && <div lang="te">రేపు 3 గంటలకు డెమో కావాలి.</div>}
           {step > 1 && <div>Tomorrow at 3 pm. Send details on WhatsApp?</div>}
           {step > 2 && <div>Yes, please.</div>}
         </div>
@@ -102,19 +105,19 @@ function Market({ step }) {
           strokeDasharray="4 4"
           opacity=".8"
         />
-        <g key={step}>
+        <g>
           {prices.slice(1, length + 1).map((p, i) => {
             const prev = prices[i],
               color = p < prev ? "#49e6b9" : "#ff807e";
             return (
               <g
-                className="candle"
+                className={i >= [0, 22, 23, 34][step] ? "candle" : ""}
                 key={i}
                 style={{
-                  animationDelay:
-                    Math.max(0, i - (step === 0 ? 0 : [0, 22, 23, 34][step])) *
-                      0.06 +
-                    "s",
+                  "--delay":
+                    Math.max(0, i - [0, 22, 23, 34][step]) *
+                      [132, 0, 230, 165][step] +
+                    "ms",
                 }}
                 stroke={color}
               >
@@ -180,7 +183,7 @@ function Jobs({ step }) {
         <small>My workspace</small>
       </div>
       <div className="search">
-        <Search /> Engineer &nbsp; · &nbsp; Hyderabad
+        <Search /> <span>Engineer &nbsp; · &nbsp; Hyderabad</span>
       </div>
       {step === 0 ? (
         <div className="searching">Finding roles…</div>
@@ -258,9 +261,12 @@ const screens = { relay: Voice, algo: Market, job: Jobs, query: Document };
 function Screen({ project, step, children }) {
   const Content = screens[project.id];
   return (
-    <div className={"stage " + project.id}>
+    <div className={"stage " + project.id} data-step={step}>
       <div className="screen" aria-hidden="true">
         <Content step={step} />
+        {project.id === "job" && (
+          <MousePointer2 className="pointer" fill="#14121c" stroke="white" />
+        )}
       </div>
       {children}
     </div>
