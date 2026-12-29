@@ -1,75 +1,29 @@
-# 🚀 Jaswanth Srighakollapu — Portfolio
+# Jaswanth Srighakollapu
 
-A futuristic, premium portfolio website built with **Next.js 14**, **Tailwind CSS**, and **Framer Motion**.
+[View the portfolio](https://jaswanth6988.github.io/Portfolio-Website/)
 
-## ✨ Features
+![Portfolio preview](public/preview.jpg)
 
-- 🎨 **Dark/Light Mode** — Seamless theme switching with beautiful color palettes
-- 🌊 **Scroll Animations** — Smooth reveal animations powered by Framer Motion
-- 🪟 **Glassmorphism Design** — Frosted glass cards with subtle gradients
-- 📱 **Fully Responsive** — Looks incredible on every device
-- 🔒 **Contact Form API** — Built-in Next.js API route for form submissions
-- ⚡ **Lightning Fast** — Optimized with Next.js static export
-- 🎯 **SEO Ready** — Complete metadata configuration
+The homepage combines a canvas sculpture with four short product walkthroughs. Each demo uses fictional data and stays inside the browser. No customer calls, messages, applications or trades are submitted.
 
-## 🛠️ Tech Stack
+## Development
 
-| Technology | Purpose |
-|-----------|---------|
-| Next.js 14 | React framework with App Router |
-| Tailwind CSS 3.4 | Utility-first CSS |
-| Framer Motion | Animation library |
-| Lucide React | Beautiful icon set |
-| next-themes | Dark/light mode |
+Run `npm ci` and `npm run dev`. For a root-domain production build, run `npm run build` and `npm start`.
 
-## 🏃 Getting Started
+- Update profile links, experience and education in `lib/data.js` and `components/About.jsx`.
+- Edit the demo scripts in `lib/work.js` and their visuals in `components/Screens.jsx`.
+- The renderer in `lib/field.js` projects a family of curves onto a canvas. The component suspends animation outside the viewport and respects reduced motion.
+- The contact link opens a mail client. The copy control provides an alternative.
 
-```bash
-# Install dependencies
-npm install
+## Publishing
 
-# Run development server
-npm run dev
+The default build serves the domain root on Vercel. GitHub Pages uses a separate static build with the repository path prefix.
 
-# Build for production
+```powershell
+$env:NEXT_PUBLIC_BASE_PATH = '/Portfolio-Website'
 npm run build
 ```
 
-## 📁 Project Structure
+Publish the contents of `out/` at the root of `gh-pages`, including `_next/` and an empty `.nojekyll` file. Test direct navigation, the PDF download and all four demos under the repository prefix. Clear the environment variable before returning to local root-domain development.
 
-```
-├── app/
-│   ├── layout.js          # Root layout (fonts, theme)
-│   ├── page.js            # Main page (all sections)
-│   ├── globals.css        # Design system & animations
-│   ├── providers.js       # Theme provider
-│   └── api/contact/       # Contact form API
-├── components/
-│   ├── Navbar.jsx         # Floating glass navigation
-│   ├── Hero.jsx           # Cinematic hero section
-│   ├── About.jsx          # Bio, stats & platforms
-│   ├── Experience.jsx     # Animated timeline
-│   ├── Skills.jsx         # Categorized tech grid
-│   ├── Projects.jsx       # Bento project cards
-│   ├── Certifications.jsx # Certificate showcase
-│   ├── Blog.jsx           # Blog previews
-│   ├── Contact.jsx        # Contact form & socials
-│   ├── Footer.jsx         # Minimal footer
-│   ├── ThemeToggle.jsx    # Dark/light switch
-│   └── ui/                # Reusable primitives
-├── lib/
-│   └── data.js            # All portfolio data
-└── public/
-    ├── Jaswanth_Res.pdf   # Resume download
-    └── images/            # Portfolio images
-```
-
-## 🚀 Deployment
-
-Deploy on **Vercel** (recommended):
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
-
----
-
-Built with ❤️ by **Jaswanth Srighakollapu**
+Manrope is distributed under the SIL Open Font License. See [the included license](public/fonts/Manrope-LICENSE.txt).

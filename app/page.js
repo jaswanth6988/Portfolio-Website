@@ -1,27 +1,22 @@
-import Navbar from '@/components/Navbar';
-import Hero from '@/components/Hero';
-import About from '@/components/About';
-import Experience from '@/components/Experience';
-import Skills from '@/components/Skills';
-import Projects from '@/components/Projects';
-import Certifications from '@/components/Certifications';
-import Blog from '@/components/Blog';
-import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import Projects from "@/components/Projects";
+import About from "@/components/About";
+import Contact from "@/components/Contact";
 
 export default function Home() {
   return (
-    <main className="relative overflow-hidden">
+    <>
+      <a href="#projects" className="skip">
+        Skip to projects
+      </a>
       <Navbar />
-      <Hero />
-      <About />
-      <Experience />
-      <Skills />
-      <Projects />
-      <Certifications />
-      <Blog />
+      <main>
+        <Hero />
+        <Projects />
+        <About />
+      </main>
       <Contact />
-      <Footer />
-    </main>
+    </>
   );
 }

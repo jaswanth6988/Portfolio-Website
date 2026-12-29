@@ -1,34 +1,22 @@
-import { ThemeProvider } from './providers';
-import './globals.css';
+import { ThemeProvider } from "./providers";
+import "./globals.css";
 
+const title = "Jaswanth Srighakollapu — Software Engineer";
+const description =
+  "Software engineer in Hyderabad building voice agents, data tools and web applications. Explore interactive demos of RelayyDesk, AlgoBot, OneJob and Contextual.";
+const images = ["https://jaswanth6988.github.io/Portfolio-Website/preview.jpg"];
 export const metadata = {
-  title: 'Jaswanth Srighakollapu — Cybersecurity Explorer & Developer',
-  description:
-    'Portfolio of N V K Jaswanth Srighakollapu — Cybersecurity Enthusiast, Full Stack Developer, and UI/UX Designer. Building secure, efficient, and beautiful digital experiences.',
-  keywords: [
-    'Jaswanth Srighakollapu',
-    'Portfolio',
-    'Cybersecurity',
-    'Full Stack Developer',
-    'UI/UX Designer',
-    'React',
-    'Next.js',
-  ],
-  authors: [{ name: 'Jaswanth Srighakollapu' }],
-  openGraph: {
-    title: 'Jaswanth Srighakollapu — Portfolio',
-    description: 'Cybersecurity Explorer • Full Stack Developer • UI/UX Designer',
-    type: 'website',
-  },
+  title,
+  description,
+  authors: [{ name: "Jaswanth Srighakollapu" }],
+  openGraph: { title, description, images, type: "website" },
+  twitter: { card: "summary_large_image", title, description, images },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-    >
-      <body className="font-sans noise-bg">
+    <html lang="en" suppressHydrationWarning>
+      <body>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
