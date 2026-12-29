@@ -183,7 +183,7 @@ function Jobs({ step }) {
         <small>My workspace</small>
       </div>
       <div className="search">
-        <Search /> <span>Engineer &nbsp; · &nbsp; Hyderabad</span>
+        <Search /> <span>Engineer &nbsp; · &nbsp; Remote</span>
       </div>
       {step === 0 ? (
         <div className="searching">Finding roles…</div>

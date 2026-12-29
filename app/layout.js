@@ -3,7 +3,7 @@ import "./globals.css";
 
 const title = "Jaswanth Srighakollapu — Software Engineer";
 const description =
-  "Software engineer in Hyderabad building voice agents, data tools and web applications. Explore interactive demos of RelayyDesk, AlgoBot, OneJob and Contextual.";
+  "Jaswanth Srighakollapu builds secure full-stack web applications and deploys AI services in the cloud. Explore interactive demos of RelayyDesk, AlgoBot, OneJob and Contextual.";
 const images = ["https://jaswanth6988.github.io/Portfolio-Website/preview.jpg"];
 export const metadata = {
   title,

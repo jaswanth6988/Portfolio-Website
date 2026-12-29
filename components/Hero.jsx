@@ -21,8 +21,9 @@ export default function Hero() {
           </span>
         </h1>
         <p>
-          <strong>Software engineer</strong> in Hyderabad, India. I build voice
-          agents, search tools and data platforms.
+          <strong>Software engineer</strong> building secure, full-stack web
+          apps. I deploy AI services in the cloud and tune them for speed and
+          reliability.
         </p>
         <div className="actions">
           <a href="#projects" className="btn primary">
