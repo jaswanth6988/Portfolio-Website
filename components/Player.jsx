@@ -31,11 +31,12 @@ export function Reel() {
       <button
         ref={trigger}
         className="btn reel"
+        aria-label="Play reel"
+        title="Play all four project demos"
         aria-haspopup="dialog"
         onClick={() => show(true)}
       >
-        <Play size={14} fill="currentColor" /> Play reel{" "}
-        <span>{clock(work.length * duration)}</span>
+        <Play size={14} fill="currentColor" /> <span>Play reel</span>
       </button>
       {open && (
         <Player

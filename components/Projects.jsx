@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
 import { ArrowUpRight, LayoutGrid, List, Play } from "lucide-react";
-import Player from "./Player";
+import Player, { Reel } from "./Player";
 import { work } from "@/lib/work";
 import Screen from "./Screens";
 import { projects } from "@/lib/data";
@@ -32,6 +32,7 @@ export default function Projects() {
         <h2>
           Selected work<sup>04</sup>
         </h2>
+        <Reel />
         <div className="switch" role="group" aria-label="Project layout">
           <button
             className="icon"

@@ -131,7 +131,6 @@ header {
 nav,
 .actions,
 .status,
-figcaption,
 .section-head,
 .switch,
 .other,
@@ -311,51 +310,28 @@ h1 .dot {
   display: grid;
   place-items: center;
 }
-.art canvas {
+.art button {
   position: absolute;
   display: block;
-  top: 46%;
+  top: 50%;
   transform: translateY(-50%);
   width: 100%;
   height: auto;
   aspect-ratio: 1;
   touch-action: pan-y;
   cursor: grab;
-  background: radial-gradient(closest-side, #1d41ef29, transparent);
+  border-radius: 50%;
 }
-.form1 canvas {
-  background: radial-gradient(closest-side, #df423419, transparent);
-}
-.form2 canvas {
-  background: radial-gradient(closest-side, #23878824, transparent);
-}
-.art figcaption {
+.art canvas {
   position: absolute;
-  bottom: 5.6%;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 32px;
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  backdrop-filter: blur(8px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: auto;
 }
-figcaption .micro {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--sub);
-  margin: 0 12px;
-}
-figcaption i {
-  width: 23px;
-  height: 1px;
-  background: var(--sub);
-}
-figcaption button.icon {
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line);
-  color: var(--text);
-  margin-left: 3px;
+.art button:focus-visible {
+  outline-offset: -30px;
 }
 .block {
   padding: 74px 0 94px;
@@ -680,9 +656,6 @@ dialog::backdrop {
   .intro p {
     max-width: 23em;
   }
-  .art figcaption {
-    bottom: 4%;
-  }
   .gallery {
     column-gap: 20px;
   }
@@ -811,19 +784,11 @@ dialog::backdrop {
     width: 100%;
     position: relative;
     inset: auto;
-    height: min(89vw, 435px);
+    height: min(83vw, 410px);
     margin-top: 10px;
   }
-  .art canvas {
+  .art button {
     width: min(105%, 455px);
-    top: 43%;
-  }
-  .art figcaption {
-    bottom: 0;
-  }
-  figcaption button.icon {
-    height: 38px;
-    width: 38px;
   }
   #projects {
     padding-top: 32px;
@@ -981,17 +946,7 @@ dialog::backdrop {
 .art canvas:active {
   cursor: grabbing;
 }
-.art canvas:focus-visible {
-  outline-offset: -38px;
-  border-radius: 100%;
-}
-.art .material {
-  margin-left: 10px;
-}
-.art .material[aria-pressed="true"] {
-  background: var(--hover);
-  color: var(--blue);
-}
+
 .art {
   isolation: isolate;
 }
@@ -999,15 +954,21 @@ dialog::backdrop {
   position: absolute;
   content: "";
   inset: -10% -20%;
-  background: radial-gradient(ellipse closest-side, #2247ff30, transparent 94%);
+  background: radial-gradient(
+    ellipse closest-side,
+    currentColor,
+    transparent 94%
+  );
+  color: #2247ff45;
+  transition: color 750ms ease;
   z-index: -1;
   pointer-events: none;
 }
 .art.form1::before {
-  background: radial-gradient(closest-side, #f645241e, transparent);
+  color: #f645242e;
 }
 .art.form2::before {
-  background: radial-gradient(closest-side, #00eeb516, transparent);
+  color: #00eeb525;
 }
 .quick {
   display: flex;
@@ -1117,7 +1078,6 @@ dialog::backdrop {
 .name + .name {
   margin-top: -0.31em;
 }
-.reel span,
 .time {
   color: var(--sub);
   font: 12px var(--mono);
@@ -1154,25 +1114,31 @@ dialog::backdrop {
   .art {
     margin-top: 12px;
   }
-
-  .reel {
-    gap: 8px;
-  }
 }
-@media (max-width: 380px) {
+.btn.reel {
+  height: 40px;
+  padding: 0 16px;
+  gap: 8px;
+  margin: 0 14px 0 auto;
+  font-size: 14px;
+}
+@media (max-width: 520px) {
+  .btn.reel {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin-right: 8px;
+  }
   .reel span {
     display: none;
   }
-  figcaption i {
-    width: 9px;
+}
+@media (max-width: 370px) {
+  .section-head sup {
+    display: none;
   }
-  figcaption .micro {
-    white-space: nowrap;
-    gap: 5px;
-    margin: 0 6px;
-  }
-  .art .material {
-    margin-left: 4px;
+  .section-head h2 {
+    font-size: 7.6vw;
   }
 }
 dialog[open] {
@@ -1463,11 +1429,6 @@ footer {
   from {
     transform: translateY(16%) rotate(-14deg);
   }
-}
-.art:has(canvas:focus-visible) .fallback {
-  outline: 2px solid var(--blue);
-  outline-offset: -38px;
-  border-radius: 50%;
 }
 @media (max-width: 680px) {
   dialog {

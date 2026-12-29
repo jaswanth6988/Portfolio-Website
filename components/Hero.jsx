@@ -1,5 +1,4 @@
 import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react";
-import { Reel } from "./Player";
 import Sculpture from "./Sculpture";
 import { personalDetails, socialLinks, contactDetails } from "@/lib/data";
 
@@ -29,7 +28,6 @@ export default function Hero() {
           <a href="#projects" className="btn primary">
             View work <ArrowDown size={18} />
           </a>
-          <Reel />
         </div>
         <div className="quick">
           <a
