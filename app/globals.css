@@ -478,19 +478,6 @@ h3 {
   margin: 22px 0 35px;
   color: var(--text);
 }
-dl > div {
-  display: grid;
-  grid-template-columns: 25% 1fr;
-  padding: 15px 0;
-  border-top: 1px solid var(--line);
-  font-size: 15px;
-}
-dt {
-  font-weight: 700;
-}
-dd {
-  color: var(--text);
-}
 .refs {
   display: flex;
   gap: 12px 22px;
@@ -532,9 +519,9 @@ footer {
 footer h2 {
   font-size: clamp(64px, 10vw, 160px);
   letter-spacing: -0.063em;
-  margin: 25px 0 14px;
+  margin: 0 0 14px;
 }
-footer h2 a {
+footer h2 button {
   display: inline-flex;
 }
 footer h2 svg {
@@ -544,7 +531,7 @@ footer h2 svg {
   stroke-width: 1.5;
   transition: 0.25s;
 }
-footer h2 a:hover svg {
+footer h2 button:hover svg {
   transform: translate(6%, -6%);
 }
 .email {
@@ -856,11 +843,7 @@ dialog::backdrop {
   .bio > p + p {
     font-size: 16px;
   }
-  dl > div {
-    grid-template-columns: 32% 1fr;
-    font-size: 14px;
-    gap: 6px;
-  }
+
   footer {
     padding: 55px 0 22px;
   }
@@ -1413,7 +1396,6 @@ footer {
 }
 @keyframes reveal {
   from {
-    opacity: 0.6;
     translate: 0 24px;
   }
 }
@@ -1440,4 +1422,253 @@ footer {
     z-index: 4;
     background: var(--panel);
   }
+}
+
+#about {
+  position: relative;
+  isolation: isolate;
+}
+#about .split {
+  padding-block: 120px;
+}
+#about .split > :first-child {
+  position: static;
+}
+#about .bio > p + p {
+  margin: 16px 0;
+  line-height: 1.62;
+}
+.skill-wall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image:
+    linear-gradient(
+      transparent,
+      black 35px,
+      black 90px,
+      #00000012 120px,
+      #00000012 calc(100% - 120px),
+      black calc(100% - 90px),
+      black calc(100% - 35px),
+      transparent
+    ),
+    linear-gradient(
+      to right,
+      #0005,
+      transparent 8%,
+      transparent 22%,
+      #0003 30%,
+      transparent 39%,
+      transparent 93%,
+      #0005
+    );
+}
+.skill-track,
+.skill-strip,
+.skill,
+.skill-index summary,
+.motion-toggle {
+  display: flex;
+  align-items: center;
+}
+.skill-track {
+  width: max-content;
+  opacity: 0.72;
+  animation: drift var(--speed) linear var(--offset) infinite;
+}
+.skill-strip {
+  gap: 14px;
+  padding-right: 14px;
+}
+.skill {
+  gap: 14px;
+  white-space: nowrap;
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--text) 42%, transparent);
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+  border-radius: 16px;
+  padding: 17px 22px;
+  font-size: 17px;
+}
+.skill-strip .skill {
+  color: var(--fg);
+  min-width: 218px;
+}
+.skill-strip svg {
+  width: 34px;
+  height: 34px;
+  color: var(--blue);
+}
+@keyframes drift {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+#about:has(input:checked) .skill-track,
+#about:has(details[open]) .skill-track {
+  animation-play-state: paused;
+}
+.skill-index {
+  position: relative;
+  margin-top: 24px;
+}
+.skill-index summary,
+.motion-toggle {
+  width: max-content;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  height: 40px;
+  border-radius: 24px;
+  cursor: pointer;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 0 16px;
+}
+.skill-index summary::-webkit-details-marker {
+  display: none;
+}
+.skill-index summary span {
+  color: var(--blue);
+  font: 12px var(--mono);
+}
+.skill-index details[open] summary svg {
+  transform: rotate(180deg);
+}
+.motion-toggle {
+  position: absolute;
+  top: 0;
+  left: 154px;
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+}
+.motion-toggle input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.motion-toggle:has(:focus-visible) {
+  outline: 2px solid var(--blue);
+}
+.motion-toggle input:checked + svg,
+.motion-toggle input:not(:checked) ~ svg:last-child,
+.skill-index:has(details[open]) .motion-toggle {
+  display: none;
+}
+.skill-catalog h3 {
+  font-size: 18px;
+  margin: 24px 0 12px;
+}
+.skill-catalog > div > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.skill-catalog .skill {
+  font-size: 13px;
+  border-radius: 9px;
+  background: var(--panel);
+  padding: 8px 10px;
+  gap: 7px;
+  white-space: normal;
+  border-color: var(--line);
+}
+.skill-catalog svg {
+  color: var(--blue);
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 800px) {
+  #about .split {
+    padding-block: 94px;
+  }
+  .skill-wall {
+    padding: 20px 0;
+    mask-image: linear-gradient(
+      transparent,
+      black 25px,
+      black 68px,
+      #0000000e 94px,
+      #0000000e calc(100% - 94px),
+      black calc(100% - 68px),
+      black calc(100% - 25px),
+      transparent
+    );
+  }
+  .skill-strip .skill {
+    padding: 13px 15px;
+    font-size: 15px;
+    min-width: 160px;
+  }
+  .skill-strip svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-toggle {
+    display: none;
+  }
+}
+.waves path {
+  transform-origin: 450px 225px;
+  animation: ripple 6s ease-in-out infinite alternate;
+}
+@keyframes ripple {
+  from {
+    transform: translateY(-14px) scaleY(0.82) rotate(-5deg);
+  }
+  to {
+    transform: translateY(15px) scaleY(1.09) rotate(5deg);
+  }
+}
+footer h2 button {
+  align-items: center;
+  line-height: inherit;
+}
+.composer {
+  width: min(500px, 92vw);
+}
+.composer form {
+  padding: clamp(16px, 4vw, 32px);
+}
+.composer label {
+  display: block;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.composer p {
+  color: var(--text);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.composer input,
+.composer textarea {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  margin: 6px 0 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  resize: vertical;
+}
+.composer .btn {
+  margin-top: 18px;
 }
