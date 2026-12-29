@@ -35,16 +35,19 @@ export default function About() {
             </p>
             <p>
               I graduated from Lovely Professional University with a B.Tech in
-              Computer Science and Engineering. At MAQ Software, I built a chat
-              interface that let teams query company data in plain English. I
-              used retrieval-augmented generation (RAG) to ground answers in
-              internal documents and Azure DevOps to automate deployments.
+              Computer Science and Engineering.
             </p>
             <p>
-              Today, I work with freelance clients to automate repetitive tasks
-              and build tools for their day-to-day operations. I take projects
-              from the first Figma prototype through development, testing and
-              cloud deployment.
+              At MAQ Software, I built full-stack web applications for enterprise
+              clients and worked on data pipelines across Microsoft Fabric,
+              Snowflake and Databricks. I deployed services to Azure using Azure
+              DevOps and built AI agents and chatbots that used retrieval-augmented
+              generation (RAG) to answer questions from internal documents.
+            </p>
+            <p>
+              As a freelance developer, I help clients automate repetitive tasks.
+              I design and build web applications around their teams’ daily
+              routines, test each workflow and deploy the software to the cloud.
             </p>
             <SkillList />
             <div className="refs">
