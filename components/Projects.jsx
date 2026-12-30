@@ -65,7 +65,7 @@ export default function Projects() {
             aria-haspopup="dialog"
           >
             {!list ? (
-              <Screen project={p} step={[2, 3, 2, 3][i]}>
+              <Screen project={p} step={[2, 3, 1, 3][i]}>
                 <span className="badge">
                   <Play size={12} fill="currentColor" /> Play demo
                 </span>

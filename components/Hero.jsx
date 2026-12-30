@@ -21,13 +21,19 @@ export default function Hero() {
           </span>
         </h1>
         <p>
-          <strong>Software engineer</strong> building secure, full-stack web
-          apps. I deploy AI services in the cloud and tune them for speed and
-          reliability.
+          <strong>Software engineer</strong> building secure full-stack apps and
+          cloud AI services that turn company data into answers.
         </p>
         <div className="actions">
           <a href="#projects" className="btn primary">
             View work <ArrowDown size={18} />
+          </a>
+          <a
+            href={personalDetails.resumeUrl}
+            className="btn resume"
+            download="Jaswanth-Srighakollapu.pdf"
+          >
+            Résumé <Download size={17} />
           </a>
         </div>
         <div className="quick">
@@ -52,13 +58,6 @@ export default function Hero() {
             href={"mailto:" + contactDetails.email}
           >
             <Mail />
-          </a>
-          <a
-            href={personalDetails.resumeUrl}
-            className="resume"
-            download="Jaswanth-Srighakollapu.pdf"
-          >
-            <Download size={17} /> Resume
           </a>
         </div>
       </div>

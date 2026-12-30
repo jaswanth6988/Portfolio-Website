@@ -16,38 +16,42 @@ export default function About() {
         <div className="wrap block split">
           <div>
             <h2>About me</h2>
-            <Image
-              className="portrait"
-              loading="eager"
-              src={
-                (process.env.NEXT_PUBLIC_BASE_PATH || "") +
-                "/images/profile.jpg"
-              }
-              width="154"
-              height="154"
-              alt="Jaswanth Srighakollapu"
-            />
+            <div className="portrait-frame">
+              <Image
+                className="portrait"
+                loading="eager"
+                src={
+                  (process.env.NEXT_PUBLIC_BASE_PATH || "") +
+                  "/images/profile.jpg"
+                }
+                width="240"
+                height="240"
+                alt="Jaswanth Srighakollapu"
+              />
+            </div>
           </div>
           <div className="bio">
             <p>
-              I’m Jaswanth Srighakollapu. I build software that helps people{" "}
-              <em>work with complex data.</em>
+              I’m Jaswanth Srighakollapu. I build tools that help teams{" "}
+              <em>ask better questions of their data.</em>
             </p>
             <p>
               I graduated from Lovely Professional University with a B.Tech in
               Computer Science and Engineering.
             </p>
             <p>
-              At MAQ Software, I built full-stack web applications for enterprise
-              clients and worked on data pipelines across Microsoft Fabric,
-              Snowflake and Databricks. I deployed services to Azure using Azure
-              DevOps and built AI agents and chatbots that used retrieval-augmented
-              generation (RAG) to answer questions from internal documents.
+              At MAQ Software, I built full-stack web applications for
+              enterprise clients and worked on data pipelines across Microsoft
+              Fabric, Snowflake and Databricks. I deployed services to Azure
+              using Azure DevOps and built AI agents and chatbots that used
+              retrieval-augmented generation (RAG) to answer questions from
+              internal documents.
             </p>
             <p>
-              As a freelance developer, I help clients automate repetitive tasks.
-              I design and build web applications around their teams’ daily
-              routines, test each workflow and deploy the software to the cloud.
+              As a freelance developer, I help clients automate repetitive
+              tasks. I design and build web applications around their teams’
+              daily routines, test each workflow and deploy the software to the
+              cloud.
             </p>
             <SkillList />
             <div className="refs">
@@ -74,6 +78,14 @@ export default function About() {
                 {job.title} · {job.type}
               </strong>
               <p>{job.description}</p>
+              <dl className="outcomes">
+                {job.results.map(([value, label]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
             </article>
           ))}
         </div>
